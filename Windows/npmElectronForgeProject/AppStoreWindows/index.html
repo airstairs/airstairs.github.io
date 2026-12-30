@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sriatsria</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1b2130;
+      --surface-hover: #21283a;
+      --border: #2a3245;
+      --text: #f3f5f8;
+      --muted: #9aa5b8;
+      --android: #3ddc84;
+      --windows: #4cc2ff;
+      --accent: #7c5cff;
+      --danger: #ff6b6b;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% -10%, rgba(124, 92, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 0%, rgba(61, 220, 132, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px 16px 64px;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.025em; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status { font-size: 0.82rem; color: var(--muted); }
+
+    button, .btn {
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    button:hover, .btn:hover { background: var(--surface-hover); border-color: #3f4b66; }
+    button.active { background: rgba(124, 92, 255, 0.16); border-color: var(--accent); color: #c8bcff; }
+
+    .featured-section { margin-bottom: 26px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.05rem; }
+    .section-head span { font-size: 0.8rem; color: var(--muted); }
+
+    .marquee-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(27, 33, 48, 0.72), rgba(16, 20, 29, 0.92));
+      padding: 14px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      padding: 0 14px;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee-shell:hover .marquee-track,
+    .marquee-shell:focus-within .marquee-track { animation-play-state: paused; }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+    }
+
+    .featured-card {
+      width: 280px;
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .featured-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+    .featured-media {
+      position: relative;
+      height: 120px;
+      background: linear-gradient(135deg, rgba(27, 33, 48, 0.9), rgba(13, 16, 23, 0.95));
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .featured-media .app-icon,
+    .featured-media .app-icon-fallback {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      font-size: 1.4rem;
+    }
+
+    .media-fallback { font-size: 0.82rem; color: var(--muted); padding: 12px; text-align: center; }
+
+    .featured-body { padding: 12px 14px 14px; display: flex; align-items: center; gap: 11px; }
+
+    .app-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+
+    .app-icon-fallback {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.3), rgba(61, 220, 132, 0.25));
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex: 0 0 auto;
+    }
+
+    .featured-meta { min-width: 0; flex: 1; }
+    .featured-meta h3 { margin: 0; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .featured-meta p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .search {
+      flex: 1 1 240px;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search:focus { border-color: var(--windows); }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: #3e4a66; transform: translateY(-2px); }
+
+    .card-content { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-head { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .card-title-wrap { min-width: 0; flex: 1; }
+    .card h2 { margin: 0; font-size: 1.06rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.android { color: var(--android); border-color: rgba(61, 220, 132, 0.35); background: rgba(61, 220, 132, 0.09); }
+    .badge.windows { color: var(--windows); border-color: rgba(76, 194, 255, 0.35); background: rgba(76, 194, 255, 0.09); }
+
+    .desc { margin: 0; color: var(--muted); font-size: 0.89rem; flex: 1; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.77rem; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn-android { background: var(--android); color: #07140d; border-color: var(--android); }
+    .btn-windows { background: var(--windows); color: #06151f; border-color: var(--windows); }
+
+    .release-box {
+      font-size: 0.81rem;
+      color: var(--muted);
+      background: #0f131b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .release-box a {
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .release-box a:hover { border-color: var(--android); }
+
+    dialog {
+      width: min(720px, calc(100vw - 24px));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+    dialog::backdrop { background: rgba(5, 7, 12, 0.75); backdrop-filter: blur(4px); }
+    .modal-hero-wrap {
+      width: 100%;
+      min-height: 180px;
+      max-height: 360px;
+      background: #0b0e14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-hero { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+    .modal-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-head-left { display: flex; align-items: center; gap: 12px; }
+    .modal-top h2 { margin: 0; font-size: 1.3rem; }
+
+    .empty, .error {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    .error { color: var(--danger); border-color: rgba(255, 107, 107, 0.35); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>airstairs App Store</h1>
+        <p>x. <3</p>
+      </div>
+      <div class="header-actions">
+        <span id="status" class="status">Loading…</span>
+        <button id="refreshMediaBtn" type="button">Rescan Media</button>
+        <button id="refreshBtn" type="button">Refresh Repos</button>
+      </div>
+    </header>
+
+    <section class="featured-section" aria-label="Featured apps">
+      <div class="section-head">
+        <h2>Featured</h2>
+        <span>Hover to pause · Click any card to view GIF demo</span>
+      </div>
+      <div class="marquee-shell">
+        <div id="marqueeTrack" class="marquee-track"></div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <input id="searchInput" class="search" type="search" placeholder="Search apps, topics, or languages…" />
+      <div class="filters" role="group" aria-label="Filter by platform">
+        <button class="active" data-filter="all" type="button">All</button>
+        <button data-filter="android" type="button">Android</button>
+        <button data-filter="windows" type="button">Windows</button>
+        <button data-filter="other" type="button">Other</button>
+      </div>
+    </div>
+
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <dialog id="appModal">
+    <div id="modalHeroWrap" class="modal-hero-wrap">
+      <img id="modalDemo" class="modal-hero" alt="" />
+    </div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <div class="modal-head-left">
+          <img id="modalIcon" class="app-icon" alt="" />
+          <div>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBadges" class="badges"></div>
+          </div>
+        </div>
+        <button id="modalClose" type="button">Close</button>
+      </div>
+      <p id="modalDesc" class="desc"></p>
+      <div id="modalRelease" class="release-box">Checking release…</div>
+      <div class="actions">
+        <a id="modalRepo" class="btn" target="_blank" rel="noopener">View Repository</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const USERNAME = "airstairs";
+    const REPO_CACHE_KEY = `gh_store_${USERNAME}_repos_v3`;
+    const MEDIA_CACHE_KEY = `gh_store_${USERNAME}_media_v3`;
+    const REPO_TTL_MS = 30 * 60 * 1000;
+    const MEDIA_TTL_MS = 6 * 60 * 60 * 1000; // 6h per-repo root scan cache
+
+    const grid = document.getElementById("grid");
+    const marqueeTrack = document.getElementById("marqueeTrack");
+    const statusEl = document.getElementById("status");
+    const searchInput = document.getElementById("searchInput");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const refreshMediaBtn = document.getElementById("refreshMediaBtn");
+    const filterBtns = [...document.querySelectorAll(".filters button")];
+
+    const modal = document.getElementById("appModal");
+    const modalHeroWrap = document.getElementById("modalHeroWrap");
+    const modalDemo = document.getElementById("modalDemo");
+    const modalIcon = document.getElementById("modalIcon");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBadges = document.getElementById("modalBadges");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalRelease = document.getElementById("modalRelease");
+    const modalRepo = document.getElementById("modalRepo");
+
+    let allRepos = [];
+    let mediaMap = loadMediaCache();
+    let currentFilter = "all";
+    const inflightMedia = new Map();
+
+    function loadMediaCache() {
+      try {
+        return JSON.parse(localStorage.getItem(MEDIA_CACHE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveMediaCache() {
+      try {
+        localStorage.setItem(MEDIA_CACHE_KEY, JSON.stringify(mediaMap));
+      } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function detectPlatforms(repo) {
+      const text = [
+        repo.name,
+        repo.description || "",
+        repo.language || "",
+        ...(repo.topics || [])
+      ].join(" ").toLowerCase();
+
+      const platforms = new Set();
+      if (/\b(android|apk|kotlin|webview|termux|droid)\b/.test(text)) platforms.add("android");
+      if (/\b(windows|win32|win64|exe|electron|pyinstaller|desktop)\b/.test(text)) platforms.add("windows");
+      if (platforms.size === 0) platforms.add("other");
+      return [...platforms];
+    }
+
+    function scoreFile(name, kind) {
+      const lower = name.toLowerCase();
+      let score = 0;
+      if (kind === "icon") {
+        if (/(icon|logo|app|favicon)/.test(lower)) score += 10;
+        if (/(banner|screenshot|screen|cover|promo|demo|preview)/.test(lower)) score -= 6;
+      } else {
+        if (/(demo|preview|showcase|walkthrough|record|gif|app)/.test(lower)) score += 10;
+        if (/(icon|logo|badge)/.test(lower)) score -= 6;
+      }
+      score -= Math.min(lower.length / 20, 2);
+      return score;
+    }
+
+    async function discoverRootMedia(repo, force = false) {
+      const cached = mediaMap[repo.name];
+      if (!force && cached && Date.now() - cached.time < MEDIA_TTL_MS) {
+        return cached;
+      }
+      if (inflightMedia.has(repo.name)) return inflightMedia.get(repo.name);
+
+      const promise = (async () => {
+        try {
+          const res = await fetch(
+            `https://api.github.com/repos/${USERNAME}/${encodeURIComponent(repo.name)}/contents`
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const entries = await res.json();
+          if (!Array.isArray(entries)) throw new Error("Unexpected contents response");
+
+          const files = entries.filter(e => e.type === "file" && e.download_url);
+          const pngs = files.filter(f => /\.png$/i.test(f.name))
+            .sort((a, b) => scoreFile(b.name, "icon") - scoreFile(a.name, "icon"));
+          const gifs = files.filter(f => /\.gif$/i.test(f.name))
+            .sort((a, b) => scoreFile(b.name, "demo") - scoreFile(a.name, "demo"));
+
+          const entry = {
+            time: Date.now(),
+            iconUrl: pngs[0] ? `${pngs[0].download_url}?v=${encodeURIComponent(repo.pushed_at || "")}` : "",
+            demoUrl: gifs[0] ? `${gifs[0].download_url}?v=${encodeURIComponent(repo.pushed_at || "")}` : "",
+            iconName: pngs[0]?.name || "",
+            demoName: gifs[0]?.name || ""
+          };
+
+          mediaMap[repo.name] = entry;
+          saveMediaCache();
+          return entry;
+        } catch {
+          const fallback = cached || { time: Date.now(), iconUrl: "", demoUrl: "", iconName: "", demoName: "" };
+          return fallback;
+        } finally {
+          inflightMedia.delete(repo.name);
+        }
+      })();
+
+      inflightMedia.set(repo.name, promise);
+      return promise;
+    }
+
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function relativeDate(iso) {
+      return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    async function fetchRepos(force = false) {
+      if (!force) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(REPO_CACHE_KEY));
+          if (cached && Date.now() - cached.time < REPO_TTL_MS) {
+            allRepos = cached.repos;
+            statusEl.textContent = `${allRepos.length} apps (cached)`;
+            renderFeatured();
+            renderGrid();
+            hydrateAllIcons(false);
+            return;
+          }
+        } catch {}
+      }
+
+      statusEl.textContent = "Loading apps…";
+      try {
+        const res = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`);
+        if (!res.ok) throw new Error(res.status === 403 ? "GitHub API rate limit reached." : `HTTP ${res.status}`);
+
+        const data = await res.json();
+        allRepos = data
+          .filter(r => !r.fork && r.name.toLowerCase() !== `${USERNAME}.github.io`)
+          .map(r => ({
+            name: r.name,
+            description: r.description || "No description provided.",
+            html_url: r.html_url,
+            language: r.language || "",
+            stargazers_count: r.stargazers_count || 0,
+            pushed_at: r.pushed_at,
+            topics: r.topics || [],
+            platforms: detectPlatforms(r)
+          }));
+
+        localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ time: Date.now(), repos: allRepos }));
+        statusEl.textContent = `${allRepos.length} apps`;
+        renderFeatured();
+        renderGrid();
+        hydrateAllIcons(force);
+      } catch (err) {
+        statusEl.textContent = "Failed";
+        grid.innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function hydrateAllIcons(force = false) {
+      const batchSize = 4;
+      for (let i = 0; i < allRepos.length; i += batchSize) {
+        const batch = allRepos.slice(i, i + batchSize);
+        await Promise.all(batch.map(async repo => {
+          const media = await discoverRootMedia(repo, force);
+          applyIconToDom(repo, media);
+        }));
+      }
+    }
+
+    function applyIconToDom(repo, media) {
+      document.querySelectorAll(`img.js-icon[data-repo="${CSS.escape(repo.name)}"]`).forEach(img => {
+        if (media.iconUrl) {
+          img.src = media.iconUrl;
+          img.alt = `${repo.name} — ${media.iconName}`;
+          img.onerror = () => img.replaceWith(makeIconFallback(repo.name));
+        } else {
+          img.replaceWith(makeIconFallback(repo.name));
+        }
+      });
+    }
+
+    function makeIconFallback(name) {
+      const div = document.createElement("div");
+      div.className = "app-icon-fallback";
+      div.textContent = name.slice(0, 2).toUpperCase();
+      return div;
+    }
+
+    function renderFeatured() {
+      const featured = allRepos.slice(0, Math.min(allRepos.length, 8));
+      if (!featured.length) {
+        marqueeTrack.innerHTML = `<div class="media-fallback">No featured apps yet.</div>`;
+        return;
+      }
+
+      const doubled = featured.length > 1 ? [...featured, ...featured] : featured;
+      marqueeTrack.innerHTML = doubled.map((r, i) => `
+        <article class="featured-card" data-repo="${escapeHtml(r.name)}" ${i >= featured.length ? 'aria-hidden="true"' : ""}>
+          <div class="featured-media">
+            <img class="app-icon js-icon" data-repo="${escapeHtml(r.name)}" alt="${escapeHtml(r.name)} icon" loading="lazy" />
+          </div>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <h3>${escapeHtml(r.name)}</h3>
+              <p>${escapeHtml(r.description)}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      featured.forEach(r => {
+        if (mediaMap[r.name]) applyIconToDom(r, mediaMap[r.name]);
+      });
+
+      marqueeTrack.querySelectorAll(".featured-card").forEach(card => {
+        card.addEventListener("click", () => openModal(card.dataset.repo));
+      });
+    }
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allRepos.filter(r => {
+        if (currentFilter !== "all" && !r.platforms.includes(currentFilter)) return false;
+        if (!q) return true;
+        return (
+          r.name.toLowerCase().includes(q) ||
+          r.description.toLowerCase().includes(q) ||
+          r.language.toLowerCase().includes(q) ||
+          r.topics.some(t => t.toLowerCase().includes(q))
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">No matching apps found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => {
+        const badges = r.platforms.map(p =>
+          `<span class="badge ${p === "android" || p === "windows" ? p : ""}">${p}</span>`
+        ).join("");
+
+        const btnClass = r.platforms.includes("android")
+          ? "btn-android"
+          : r.platforms.includes("windows")
+            ? "btn-windows"
+            : "";
+
+        return `
+          <article class="card">
+            <div class="card-content">
+              <div class="card-head" data-open="${escapeHtml(r.name)}">
+                <img class="app-icon js-icon" data-repo="${escapeHtml(r.name)}" alt="${escapeHtml(r.name)} icon" loading="lazy" />
+                <div class="card-title-wrap">
+                  <h2>${escapeHtml(r.name)}</h2>
+                  <div class="badges">${badges}</div>
+                </div>
+              </div>
+              <p class="desc">${escapeHtml(r.description)}</p>
+              <div class="meta">
+                ${r.language ? `<span>${escapeHtml(r.language)}</span>` : ""}
+                <span>★ ${r.stargazers_count}</span>
+                <span>Updated ${relativeDate(r.pushed_at)}</span>
+              </div>
+              <div class="actions">
+                <button class="btn ${btnClass} check-rel" data-repo="${escapeHtml(r.name)}" type="button">Get Release</button>
+                <button class="btn" data-open="${escapeHtml(r.name)}" type="button">Preview</button>
+                <a class="btn" href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener">Repo</a>
+              </div>
+              <div class="release-slot"></div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      filtered.forEach(r => {
+        if (mediaMap[r.name]) applyIconToDom(r, mediaMap[r.name]);
+      });
+
+      grid.querySelectorAll("[data-open]").forEach(el => {
+        el.addEventListener("click", () => openModal(el.dataset.open));
+      });
+
+      grid.querySelectorAll(".check-rel").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const slot = btn.closest(".card").querySelector(".release-slot");
+          slot.innerHTML = `<div class="release-box"></div>`;
+          loadLatestRelease(btn.dataset.repo, slot.firstElementChild);
+        });
+      });
+    }
+
+    async function loadLatestRelease(repoName, container) {
+      container.innerHTML = `<span>Checking latest release…</span>`;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${USERNAME}/${encodeURIComponent(repoName)}/releases/latest`);
+        if (res.status === 404) {
+          container.innerHTML = `<span>No release yet. <a style="display:inline;border:none;padding:0;background:none;text-decoration:underline" href="https://github.com/${USERNAME}/${encodeURIComponent(repoName)}/releases" target="_blank" rel="noopener">Open releases</a></span>`;
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const rel = await res.json();
+        const assets = (rel.assets || []).filter(a => /\.(apk|aab|exe|msi|zip|7z|dmg|appimage)$/i.test(a.name));
+        if (!assets.length) {
+          container.innerHTML = `<span><strong>${escapeHtml(rel.tag_name)}</strong> has no installer assets.</span>`;
+          return;
+        }
+
+        container.innerHTML =
+          `<span>Latest: <strong>${escapeHtml(rel.tag_name)}</strong> (${relativeDate(rel.published_at)})</span>` +
+          assets.map(a => `
+            <a href="${escapeHtml(a.browser_download_url)}" target="_blank" rel="noopener">
+              <span>⬇ ${escapeHtml(a.name)}</span>
+              <span>${formatSize(a.size)}</span>
+            </a>
+          `).join("");
+      } catch (err) {
+        container.innerHTML = `<span style="color:var(--danger)">${escapeHtml(err.message)}</span>`;
+      }
+    }
+
+    async function openModal(repoName) {
+      const repo = allRepos.find(r => r.name === repoName);
+      if (!repo) return;
+
+      modalTitle.textContent = repo.name;
+      modalDesc.textContent = repo.description;
+      modalRepo.href = repo.html_url;
+      modalBadges.innerHTML = repo.platforms.map(p =>
+        `<span class="badge ${p === "android" || p === "windows" ? p : ""}">${p}</span>`
+      ).join("");
+
+      modalHeroWrap.innerHTML = `<div class="media-fallback">Loading demo…</div>`;
+      modalIcon.src = "";
+      modalRelease.innerHTML = `<span>Checking latest release…</span>`;
+      modal.showModal();
+
+      const media = await discoverRootMedia(repo, false);
+      modalIcon.src = media.iconUrl || "";
+
+      if (media.demoUrl) {
+        const img = document.createElement("img");
+        img.className = "modal-hero";
+        img.alt = `${repo.name} — ${media.demoName}`;
+        img.src = media.demoUrl;
+        img.onerror = () => {
+          modalHeroWrap.innerHTML = `<div class="media-fallback">Demo failed to load</div>`;
+        };
+        modalHeroWrap.innerHTML = "";
+        modalHeroWrap.appendChild(img);
+      } else {
+        modalHeroWrap.innerHTML = `<div class="media-fallback">No root GIF demo found</div>`;
+      }
+
+      loadLatestRelease(repo.name, modalRelease);
+    }
+
+    function closeModal() {
+      modal.close();
+      // Clear hero so the GIF stops animating/downloading when closed
+      modalHeroWrap.innerHTML = "";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+    searchInput.addEventListener("input", renderGrid);
+    refreshBtn.addEventListener("click", () => fetchRepos(true));
+    refreshMediaBtn.addEventListener("click", () => {
+      mediaMap = {};
+      saveMediaCache();
+      renderFeatured();
+      renderGrid();
+      hydrateAllIcons(true);
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    fetchRepos();
+  </script>
+</body>
+</html>
